@@ -1,0 +1,6 @@
+cluster,persona_name,n,super_pct,notifications_yes_pct,dormant_pct,median_xp_90d,ios_pct,android_pct,web_pct
+0,Weekend Binger,920,8.37,75.76,5.0,2159.0,39.67,51.09,9.24
+1,Social Competitor,842,42.16,72.21,0.12,13097.0,35.51,54.75,9.74
+2,Dormant Dabbler,1612,7.51,34.68,35.73,624.5,36.85,52.48,10.67
+3,Morning Streaker,1648,24.51,76.46,0.0,4274.5,37.44,52.18,10.38
+4,Burst Crammer,874,8.35,72.2,79.63,4326.0,36.16,53.09,10.76

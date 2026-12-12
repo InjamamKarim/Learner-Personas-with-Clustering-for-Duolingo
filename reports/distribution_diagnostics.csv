@@ -1,0 +1,13 @@
+feature,skew_raw,excess_kurtosis_raw,skew_log1p,aic_lognormal,aic_gamma,delta_aic_gamma_minus_ln,mle_preferred,transformation
+courses_active,1.45,0.972,1.223,,,,N/A (bounded/discrete),none (keep scale)
+days_active_last_30,0.17,-1.406,-0.863,,,,N/A (bounded/discrete),none (keep scale)
+sessions_per_week,6.676,60.444,0.675,35465.0,36880.2,1415.2,Log-Normal,log1p
+avg_session_minutes,4.466,33.636,0.366,48271.3,49460.9,1189.5,Log-Normal,log1p
+longest_streak_days,4.109,27.469,0.352,61742.5,63176.7,1434.2,Log-Normal,log1p
+lessons_completed_90d,6.227,54.989,-0.197,80070.9,80850.7,779.9,Log-Normal,log1p
+xp_earned_90d,6.365,55.632,-0.415,115739.7,116379.0,639.3,Log-Normal,log1p
+share_sessions_weekend,0.448,-0.473,0.091,,,,N/A (bounded/discrete),none (keep scale)
+share_sessions_morning,0.165,-0.617,-0.181,,,,N/A (bounded/discrete),none (keep scale)
+leaderboard_weeks_joined,1.038,0.031,0.118,,,,N/A (bounded/discrete),none (keep scale)
+share_lessons_new_content,-0.16,-0.564,-0.481,,,,N/A (bounded/discrete),none (keep scale)
+days_since_last_active,5.943,83.806,0.34,31759.1,32688.3,929.2,Log-Normal,log1p

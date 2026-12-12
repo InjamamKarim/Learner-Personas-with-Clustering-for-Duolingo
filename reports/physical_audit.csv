@@ -1,0 +1,16 @@
+check,condition,violated_count,pct_of_total,handling
+days_active_out_of_bounds,days_active_last_30 < 0 or > 30,0,0.0,Assign cluster = -1 (excluded from fit)
+share_weekend_out_of_bounds,"share_sessions_weekend not in [0, 1]",0,0.0,Assign cluster = -1 (excluded from fit)
+share_morning_out_of_bounds,"share_sessions_morning not in [0, 1]",0,0.0,Assign cluster = -1 (excluded from fit)
+share_new_content_out_of_bounds,"share_lessons_new_content not in [0, 1]",0,0.0,Assign cluster = -1 (excluded from fit)
+leaderboard_out_of_bounds,leaderboard_weeks_joined < 0 or > 13,0,0.0,Assign cluster = -1 (excluded from fit)
+negative_activity,"Negative sessions, duration, lessons, or XP",0,0.0,Assign cluster = -1 (excluded from fit)
+extreme_sessions_per_week (>84),sessions_per_week > 84 (>12 sessions/day),48,0.8,Assign cluster = -1 (excluded from fit)
+extreme_session_duration (>240m),avg_session_minutes > 240 (>4h/session),23,0.38,Assign cluster = -1 (excluded from fit)
+extreme_weekly_hours (>56h/wk),sessions_per_week * avg_session_minutes / 60 > 56,17,0.28,Assign cluster = -1 (excluded from fit)
+extreme_lessons_90d (>3600),lessons_completed_90d > 3600 (>40/day for 90d),54,0.9,Assign cluster = -1 (excluded from fit)
+extreme_dormancy (>365d),days_since_last_active > 365,1,0.02,Assign cluster = -1 (excluded from fit)
+longest_streak_gt_90,"longest_streak_days > 90 (lifetime cumulative streak, not 90d-capped)",1836,30.6,Retained (documented schema nuance)
+window_overlap_recency,days_since_last_active > 30 with days_active_last_30 > 0,385,6.42,Retained (documented schema nuance)
+high_xp_per_lesson,xp_earned_90d / lessons_completed_90d > 100 (low lesson count + XP boosts),226,3.77,Retained (documented schema nuance)
+TOTAL_EXTREME_CLUSTER_-1,Union of physical / bot impossibility rules,104,1.73,Assigned cluster = -1

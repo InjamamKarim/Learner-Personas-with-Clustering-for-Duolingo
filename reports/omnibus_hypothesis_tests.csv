@@ -1,0 +1,16 @@
+feature,test,min_shapiro_p,levene_p,statistic,p_raw,effect_size_type,effect_size,significant_pairs_of_10,p_fdr,reject_fdr_q10
+longest_streak_days,Kruskal-Wallis H,0.0,0.0,4543.721,0.0,epsilon_sq,0.7706,10,0.0,True
+lessons_completed_90d,Kruskal-Wallis H,0.0,0.0,4092.364,0.0,epsilon_sq,0.694,9,0.0,True
+days_active_last_30,Kruskal-Wallis H,0.0,0.0,4026.748,0.0,epsilon_sq,0.6829,9,0.0,True
+active_day_rate,Kruskal-Wallis H,0.0,0.0,4026.748,0.0,epsilon_sq,0.6829,9,0.0,True
+xp_earned_90d,Kruskal-Wallis H,0.0,0.0,3881.368,0.0,epsilon_sq,0.6582,9,0.0,True
+days_since_last_active,Kruskal-Wallis H,0.0,0.0,3426.547,0.0,epsilon_sq,0.581,9,0.0,True
+sessions_per_week,Kruskal-Wallis H,0.0,0.0,3406.517,0.0,epsilon_sq,0.5776,9,0.0,True
+avg_session_minutes,Kruskal-Wallis H,0.0,0.0,3178.012,0.0,epsilon_sq,0.5388,10,0.0,True
+lessons_per_active_day,Kruskal-Wallis H,0.0,0.0,2487.556,0.0,epsilon_sq,0.4216,10,0.0,True
+share_sessions_weekend,Kruskal-Wallis H,0.0,0.0,2034.636,0.0,epsilon_sq,0.3447,9,0.0,True
+leaderboard_weeks_joined,Kruskal-Wallis H,0.0,0.0,1996.447,0.0,epsilon_sq,0.3382,9,0.0,True
+leaderboard_rate,Kruskal-Wallis H,0.0,0.0,1996.447,0.0,epsilon_sq,0.3382,9,0.0,True
+share_sessions_morning,Kruskal-Wallis H,0.0,0.0,1588.467,0.0,epsilon_sq,0.269,9,0.0,True
+share_lessons_new_content,Kruskal-Wallis H,0.0,0.0,1533.07,0.0,epsilon_sq,0.2596,10,0.0,True
+courses_active,Kruskal-Wallis H,0.0,0.494,3.248,0.5171903481413502,epsilon_sq,0.0,0,0.5171903481413502,False

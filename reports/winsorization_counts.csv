@@ -1,0 +1,7 @@
+feature,p01_bound,p99_bound,clipped_low,clipped_high,total_clipped
+sessions_per_week,0.2,47.01,13,59,72
+avg_session_minutes,1.0,154.605,0,59,59
+lessons_completed_90d,3.0,2199.3,39,59,98
+lessons_per_active_day,0.4164,519.0,59,58,117
+longest_streak_days,1.0,991.0,0,58,58
+days_since_last_active,0.0,99.0,0,57,57
