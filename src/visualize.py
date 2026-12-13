@@ -492,6 +492,258 @@ def plot_external_validation(summary_rates: pd.DataFrame, out_path: str | Path) 
     return out
 
 
+def plot_gap_and_jaccard(
+    gap_df: pd.DataFrame,
+    gap_optimal_k: int,
+    jaccard_df: pd.DataFrame,
+    persona_map: dict[int, str],
+    out_path: str | Path,
+) -> Path:
+    """Plot Tibshirani Gap Statistic (with 1-SE error bars) and Hennig Per-Cluster Jaccard Stability."""
+    _apply_clean_style()
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 4.8))
+
+    # Left: Gap Statistic with 1-SE bars
+    ax1.errorbar(
+        gap_df["k"],
+        gap_df["gap"],
+        yerr=gap_df["s_k"],
+        fmt="-o",
+        color="#0072B2",
+        ecolor="#4C78A8",
+        elinewidth=1.8,
+        capsize=4,
+        linewidth=2.2,
+        label="Gap(k) ± s_k (SVD-aligned null)",
+    )
+    opt_gap = float(gap_df.loc[gap_df["k"] == gap_optimal_k, "gap"].iloc[0])
+    ax1.axvline(gap_optimal_k, color="#D55E00", linestyle="--", linewidth=1.6, label=f"1-SE Optimal k = {gap_optimal_k}")
+    ax1.scatter([gap_optimal_k], [opt_gap], color="#D55E00", s=90, zorder=5)
+    ax1.annotate(
+        f"k={gap_optimal_k}\nGap={opt_gap:.3f}",
+        xy=(gap_optimal_k, opt_gap),
+        xytext=(10, -24),
+        textcoords="offset points",
+        fontsize=9,
+        fontweight="bold",
+        color="#D55E00",
+    )
+    ax1.set_title("Formal Gap Statistic (Tibshirani et al., 2001)", fontsize=11.5, fontweight="bold")
+    ax1.set_xlabel("Number of Clusters (k)")
+    ax1.set_ylabel("Gap Statistic (higher = stronger structure)")
+    ax1.set_xticks(gap_df["k"])
+    ax1.legend(loc="lower right", frameon=True, fontsize=8.5)
+
+    # Right: Hennig Per-Cluster Bootstrap Jaccard Stability
+    jdf = jaccard_df.copy()
+    jdf["persona"] = jdf["cluster"].map(persona_map)
+    jdf = jdf.sort_values("mean_jaccard", ascending=True).reset_index(drop=True)
+    y = np.arange(len(jdf))
+    colors = [_color_for_persona(p, i) for i, p in enumerate(jdf["persona"])]
+
+    ax2.barh(y, jdf["mean_jaccard"], color=colors, alpha=0.88, height=0.58)
+    xerr_low = np.maximum(0, jdf["mean_jaccard"] - jdf["ci_low_95"])
+    xerr_hi = np.maximum(0, jdf["ci_high_95"] - jdf["mean_jaccard"])
+    ax2.errorbar(
+        jdf["mean_jaccard"],
+        y,
+        xerr=[xerr_low, xerr_hi],
+        fmt="none",
+        ecolor="#222222",
+        elinewidth=1.6,
+        capsize=4,
+    )
+    ax2.axvline(0.85, color="#009E73", linestyle="--", linewidth=1.6, label="Hennig 'Highly Stable' (0.85)")
+    ax2.set_yticks(y)
+    ax2.set_yticklabels(jdf["persona"], fontsize=9.5)
+    ax2.set_xlim(0.75, 1.035)
+    ax2.set_xlabel("Bootstrap Mean Jaccard Similarity [95% CI]")
+    ax2.set_title("Per-Persona Cluster Stability (Hennig, 2007)", fontsize=11.5, fontweight="bold")
+    for idx, row in jdf.iterrows():
+        ax2.text(
+            min(row["ci_high_95"] + 0.005, 1.005),
+            idx,
+            f"{row['mean_jaccard']:.3f}",
+            va="center",
+            fontsize=8.5,
+            fontweight="bold",
+        )
+    ax2.legend(loc="lower left", frameon=True, fontsize=8.5)
+
+    fig.suptitle(
+        "Mathematical Confidence: Formal k-Selection & Individual Persona Stability",
+        fontsize=13,
+        fontweight="bold",
+        y=1.02,
+    )
+    fig.tight_layout()
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
+def plot_confounder_adjusted_monetization(
+    or_df: pd.DataFrame,
+    or_metrics: dict[str, float],
+    ext_rates_df: pd.DataFrame,
+    out_path: str | Path,
+) -> Path:
+    """Plot tenure/demographic-adjusted Odds Ratios for Super subscription + ROC-AUC lift."""
+    _apply_clean_style()
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.0), gridspec_kw={"width_ratios": [1.35, 1.0]})
+
+    # Left: Forest plot of Adjusted Odds Ratios
+    odf = or_df.sort_values("adjusted_or", ascending=True).reset_index(drop=True)
+    y = np.arange(len(odf))
+    colors = [_color_for_persona(p, i) for i, p in enumerate(odf["persona_name"])]
+
+    ax1.axvline(1.0, color="#444444", linestyle="--", linewidth=1.3, label="Reference (Dormant Dabbler = 1.0x)")
+    for idx, row in odf.iterrows():
+        c = colors[idx]
+        ax1.plot([row["ci_low_95"], row["ci_high_95"]], [idx, idx], color=c, linewidth=2.6)
+        ax1.scatter([row["adjusted_or"]], [idx], color=c, s=85, zorder=5)
+        lbl = "1.00x (ref)" if row["is_reference"] else f"{row['adjusted_or']:.2f}x [{row['ci_low_95']:.2f}, {row['ci_high_95']:.2f}]"
+        ax1.text(row["ci_high_95"] * 1.08, idx, lbl, va="center", fontsize=8.8, fontweight="bold")
+
+    ax1.set_xscale("log")
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(odf["persona_name"], fontsize=9.8)
+    ax1.set_xlim(0.65, max(odf["ci_high_95"].max() * 3.2, 18.0))
+    ax1.set_xlabel("Adjusted Odds Ratio for Super Subscription (log scale, 95% CI)")
+    ax1.set_title("Monetization Odds Controlled for Tenure, Country, Platform & Push", fontsize=10.8, fontweight="bold")
+    ax1.legend(loc="lower right", frameon=True, fontsize=8.5)
+
+    # Right: ROC-AUC comparison & Monetization Paradox annotation
+    auc_base = or_metrics["baseline_auc_demographics_tenure"]
+    auc_full = or_metrics["full_auc_with_personas"]
+    delta_auc = or_metrics["delta_auc"]
+    bars = ax2.bar(
+        ["Demographics +\nTenure + Push Only", "+ Behavioral\nLearner Personas"],
+        [auc_base, auc_full],
+        color=["#9AA5B1", "#0072B2"],
+        width=0.52,
+        alpha=0.92,
+    )
+    ax2.axhline(0.50, color="#888888", linestyle=":", linewidth=1.2, label="Random Guessing (0.50)")
+    ax2.set_ylim(0.45, 0.85)
+    ax2.set_ylabel("ROC-AUC Predicting Held-Out Super Subscription")
+    ax2.set_title(f"Independent Predictive Lift (+{delta_auc:.3f} ROC-AUC)", fontsize=10.8, fontweight="bold")
+    for b, val in zip(bars, [auc_base, auc_full]):
+        ax2.text(
+            b.get_x() + b.get_width() / 2.0,
+            val + 0.012,
+            f"{val:.3f}",
+            ha="center",
+            fontsize=11,
+            fontweight="bold",
+        )
+    ax2.annotate(
+        "The Monetization Paradox:\nWeekend Bingers (44m/sess) &\nBurst Crammers (233 lessons)\nconvert at ~1.1x (same as Dormant).\nHabit & social stakes drive Super.",
+        xy=(0.04, 0.72),
+        xycoords="axes fraction",
+        ha="left",
+        va="center",
+        fontsize=8.2,
+        bbox=dict(boxstyle="round,pad=0.45", facecolor="#F4F7FA", edgecolor="#CBD5E1"),
+    )
+
+    fig.suptitle(
+        "Confounder-Adjusted External Validation: Why Habits Outpredict Demographics",
+        fontsize=13,
+        fontweight="bold",
+        y=1.02,
+    )
+    fig.tight_layout()
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
+def plot_executive_roi_and_lifecycle(
+    impact_df: pd.DataFrame,
+    corridors_df: pd.DataFrame,
+    persona_map: dict[int, str],
+    out_path: str | Path,
+) -> Path:
+    """Plot Executive Scenario ARR Range (per 1M MAU) and Top Lifecycle Transition Corridors."""
+    _apply_clean_style()
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.2), gridspec_kw={"width_ratios": [1.15, 1.0]})
+
+    # Left: Range chart of Conservative / Base / Optimistic Incremental ARR per 1M MAU
+    idf = impact_df.sort_values("inc_arr_base_usd", ascending=True).reset_index(drop=True)
+    y = np.arange(len(idf))
+    colors = [_color_for_persona(p, i) for i, p in enumerate(idf["persona_name"])]
+
+    for idx, row in idf.iterrows():
+        c = colors[idx]
+        cons_k = row["inc_arr_conservative_usd"] / 1000.0
+        base_k = row["inc_arr_base_usd"] / 1000.0
+        opt_k = row["inc_arr_optimistic_usd"] / 1000.0
+        ax1.plot([cons_k, opt_k], [idx, idx], color=c, linewidth=5.5, alpha=0.35, solid_capstyle="round")
+        ax1.scatter([cons_k, opt_k], [idx, idx], color=c, s=45, alpha=0.85)
+        ax1.scatter([base_k], [idx], color=c, s=110, edgecolor="#111111", linewidth=1.2, zorder=5)
+        ax1.text(
+            opt_k + 8,
+            idx,
+            f"${base_k:,.0f}k base\n({row['base_roi_multiple']:.0f}x Yr-1 ROI)",
+            va="center",
+            fontsize=8.3,
+            fontweight="bold",
+        )
+
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(
+        [f"#{int(r['priority_rank'])} {r['persona_name']}\n({r['wave'].split(':')[0]})" for _, r in idf.iterrows()],
+        fontsize=8.8,
+    )
+    ax1.set_xlim(0, max(idf["inc_arr_optimistic_usd"].max() / 1000.0 * 1.48, 400))
+    ax1.set_xlabel("Hypothesized Incremental ARR per 1M MAU ($ Thousands, Cons / Base / Opt)")
+    ax1.set_title("Scenario-Bounded Annual Value & 90-Day Priority Rank", fontsize=11, fontweight="bold")
+
+    # Right: Top Lifecycle Transition Corridors (borderline learners between personas)
+    cdf = corridors_df.head(5).copy()
+    if len(cdf) > 0:
+        cdf["pair_label"] = cdf.apply(
+            lambda r: f"{persona_map.get(int(r['pair_lo']), r['pair_lo'])}\n↔ {persona_map.get(int(r['pair_hi']), r['pair_hi'])}",
+            axis=1,
+        )
+        cdf = cdf.sort_values("borderline_learners", ascending=True).reset_index(drop=True)
+        y2 = np.arange(len(cdf))
+        bar_cols = ["#009E73" if "Social" in lbl and "Morning" in lbl else "#4C78A8" for lbl in cdf["pair_label"]]
+        ax2.barh(y2, cdf["borderline_learners"], color=bar_cols, alpha=0.88, height=0.58)
+        ax2.set_yticks(y2)
+        ax2.set_yticklabels(cdf["pair_label"], fontsize=8.6)
+        ax2.set_xlabel("Borderline Learners in Transition Zone (margin < 0.10)")
+        ax2.set_title("Learner Lifecycle Transition Corridors (Soft Boundaries)", fontsize=11, fontweight="bold")
+        ax2.set_xlim(0, cdf["borderline_learners"].max() * 1.28)
+        for idx, row in cdf.iterrows():
+            ax2.text(
+                row["borderline_learners"] + 3,
+                idx,
+                f"n={int(row['borderline_learners'])} ({row['pct_of_borderline']:.1f}%)",
+                va="center",
+                fontsize=8.5,
+                fontweight="bold",
+            )
+
+    fig.suptitle(
+        "Executive Decision View: Prioritized Experimentation Value & Lifecycle Bridge Opportunities",
+        fontsize=13,
+        fontweight="bold",
+        y=1.02,
+    )
+    fig.tight_layout()
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Interactive Plotly builders (shared between notebooks and Streamlit app)
 # ---------------------------------------------------------------------------

@@ -13,4 +13,5 @@ extreme_dormancy (>365d),days_since_last_active > 365,1,0.02,Assign cluster = -1
 longest_streak_gt_90,"longest_streak_days > 90 (lifetime cumulative streak, not 90d-capped)",1836,30.6,Retained (documented schema nuance)
 window_overlap_recency,days_since_last_active > 30 with days_active_last_30 > 0,385,6.42,Retained (documented schema nuance)
 high_xp_per_lesson,xp_earned_90d / lessons_completed_90d > 100 (low lesson count + XP boosts),226,3.77,Retained (documented schema nuance)
+streak_exceeds_tenure,longest_streak_days > (max_signup_date - signup_date) (snapshot anchor / synthetic lag),716,11.93,Retained (documented schema nuance)
 TOTAL_EXTREME_CLUSTER_-1,Union of physical / bot impossibility rules,104,1.73,Assigned cluster = -1

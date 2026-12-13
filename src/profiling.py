@@ -8,10 +8,12 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 from scipy.optimize import linear_sum_assignment
+from sklearn.metrics import roc_auc_score
+import statsmodels.formula.api as smf
 from statsmodels.stats.multicomp import pairwise_tukeyhsd
 from statsmodels.stats.multitest import multipletests
 
-from src.preprocessing import engineer_behavioral_features
+from src.preprocessing import ClusteringPreprocessor, engineer_behavioral_features
 
 DEFAULT_PROFILE_FEATURES: list[str] = [
     "sessions_per_week",
@@ -103,20 +105,33 @@ def holm_bonferroni(p_values: Sequence[float], alpha: float = 0.05) -> tuple[np.
     return np.asarray(p_adj, dtype=float), np.asarray(reject, dtype=bool)
 
 
-def compute_cluster_profiles(
+def _prepare_profile_frame(
     df_clean: pd.DataFrame,
-    labels_clean: np.ndarray,
-    features: Sequence[str] = DEFAULT_PROFILE_FEATURES,
+    preprocessor: ClusteringPreprocessor | None = None,
 ) -> pd.DataFrame:
-    """
-    Compute descriptive statistics, standardized effect sizes (d vs overall),
-    and FDR-adjusted one-vs-rest hypothesis tests for each cluster and feature.
-    """
+    """Use fitted IterativeImputer when supplied so profiling matches clustering exactly."""
+    if preprocessor is not None and preprocessor.imputer_ is not None:
+        return preprocessor._prepare_imputed_engineered(df_clean, fit_imputer=False)
     eng = engineer_behavioral_features(df_clean)
     if "avg_session_minutes" in eng.columns and eng["avg_session_minutes"].isna().any():
         eng["avg_session_minutes"] = eng["avg_session_minutes"].fillna(
             eng["avg_session_minutes"].median()
         )
+    return eng
+
+
+def compute_cluster_profiles(
+    df_clean: pd.DataFrame,
+    labels_clean: np.ndarray,
+    features: Sequence[str] = DEFAULT_PROFILE_FEATURES,
+    preprocessor: ClusteringPreprocessor | None = None,
+) -> pd.DataFrame:
+    """
+    Compute descriptive statistics, standardized effect sizes (d vs overall),
+    non-parametric Rank-Biserial Correlation (matching Mann-Whitney U on skewed counts),
+    and both per-cluster and global BH-FDR-adjusted one-vs-rest hypothesis tests.
+    """
+    eng = _prepare_profile_frame(df_clean, preprocessor=preprocessor)
     eng["_cluster"] = np.asarray(labels_clean, dtype=int)
 
     n_total = len(eng)
@@ -148,7 +163,9 @@ def compute_cluster_profiles(
             ov_mean, ov_sd = overall_stats[f]
             eff_d = (mean_c - ov_mean) / ov_sd if ov_sd > 1e-12 else 0.0
 
-            _, p_mwu = stats.mannwhitneyu(vals_in, vals_out, alternative="two-sided")
+            u_stat, p_mwu = stats.mannwhitneyu(vals_in, vals_out, alternative="two-sided")
+            # Rank-biserial correlation r_rb in [-1, 1]: exact non-parametric effect size for MWU
+            rank_biserial = (2.0 * float(u_stat)) / max(len(vals_in) * len(vals_out), 1) - 1.0
             _, p_welch = stats.ttest_ind(vals_in, vals_out, equal_var=False)
 
             raw_mwu_ps.append(float(p_mwu))
@@ -167,6 +184,7 @@ def compute_cluster_profiles(
                     "overall_sd": round(ov_sd, 4),
                     "effect_size_d": round(eff_d, 4),
                     "abs_effect_size_d": round(abs(eff_d), 4),
+                    "rank_biserial_r": round(rank_biserial, 4),
                     "rest_mean": round(float(np.mean(vals_out)), 4),
                     "mwu_p_raw": float(p_mwu),
                     "welch_p_raw": float(p_welch),
@@ -176,10 +194,15 @@ def compute_cluster_profiles(
         p_fdr, _ = benjamini_hochberg(raw_mwu_ps, q=0.05)
         for row, p_adj in zip(cluster_rows, p_fdr):
             row["fdr_p"] = float(p_adj)
-            row["is_distinguishing"] = bool(p_adj < 0.05 and row["abs_effect_size_d"] > 0.5)
         rows.extend(cluster_rows)
 
     df_prof = pd.DataFrame(rows)
+    # Also apply global BH-FDR across all k * p one-vs-rest tests
+    p_fdr_global, _ = benjamini_hochberg(df_prof["mwu_p_raw"].to_numpy(dtype=float), q=0.05)
+    df_prof["fdr_p_global"] = p_fdr_global
+    df_prof["is_distinguishing"] = (df_prof["fdr_p_global"] < 0.05) & (
+        df_prof["abs_effect_size_d"] > 0.5
+    )
     return df_prof.sort_values(
         ["cluster", "abs_effect_size_d"], ascending=[True, False]
     ).reset_index(drop=True)
@@ -325,16 +348,13 @@ def run_hypothesis_tests(
     features: Sequence[str] = DEFAULT_PROFILE_FEATURES,
     q: float = 0.10,
     random_state: int = 42,
+    preprocessor: ClusteringPreprocessor | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
     Run assumption checks (Shapiro-Wilk, Levene), omnibus ANOVA or Kruskal-Wallis
     with effect sizes (Cohen's f or epsilon^2), BH FDR at q=0.10, and post-hoc tests.
     """
-    eng = engineer_behavioral_features(df_clean)
-    if "avg_session_minutes" in eng.columns and eng["avg_session_minutes"].isna().any():
-        eng["avg_session_minutes"] = eng["avg_session_minutes"].fillna(
-            eng["avg_session_minutes"].median()
-        )
+    eng = _prepare_profile_frame(df_clean, preprocessor=preprocessor)
 
     grps = np.asarray(labels_clean, dtype=int)
     unique_grps = sorted(np.unique(grps).tolist())
@@ -473,7 +493,12 @@ def run_external_validation(
             }
         )
 
-    for num_col in ["xp_earned_90d", "courses_active"]:
+    if "signup_date" in eng.columns:
+        signup_dt = pd.to_datetime(eng["signup_date"], errors="coerce")
+        if signup_dt.notna().all():
+            eng["tenure_days"] = (signup_dt.max() - signup_dt).dt.days.astype(float)
+
+    for num_col in ["xp_earned_90d", "courses_active", "tenure_days"]:
         if num_col not in eng.columns:
             continue
         grps = [g[num_col].to_numpy(dtype=float) for _, g in eng.groupby("cluster")]
@@ -497,24 +522,101 @@ def run_external_validation(
     ext_df["reject_fdr_q10"] = rej
 
     # Per-cluster external rate summary table
-    summary_rates = (
-        eng.groupby("cluster")
-        .agg(
-            n=("learner_id", "count"),
-            super_pct=("subscription", lambda s: round(100.0 * (s == "super").mean(), 2)),
-            notifications_yes_pct=(
-                "notifications_enabled",
-                lambda s: round(100.0 * (s == "yes").mean(), 2),
-            ),
-            dormant_pct=("is_dormant", lambda s: round(100.0 * s.mean(), 2)),
-            median_xp_90d=("xp_earned_90d", "median"),
-            ios_pct=("platform", lambda s: round(100.0 * (s == "ios").mean(), 2)),
-            android_pct=("platform", lambda s: round(100.0 * (s == "android").mean(), 2)),
-            web_pct=("platform", lambda s: round(100.0 * (s == "web").mean(), 2)),
-        )
-        .reset_index()
-    )
+    agg_dict: dict[str, Any] = {
+        "n": ("learner_id", "count"),
+        "super_pct": ("subscription", lambda s: round(100.0 * (s == "super").mean(), 2)),
+        "notifications_yes_pct": (
+            "notifications_enabled",
+            lambda s: round(100.0 * (s == "yes").mean(), 2),
+        ),
+        "dormant_pct": ("is_dormant", lambda s: round(100.0 * s.mean(), 2)),
+        "median_xp_90d": ("xp_earned_90d", "median"),
+        "ios_pct": ("platform", lambda s: round(100.0 * (s == "ios").mean(), 2)),
+        "android_pct": ("platform", lambda s: round(100.0 * (s == "android").mean(), 2)),
+        "web_pct": ("platform", lambda s: round(100.0 * (s == "web").mean(), 2)),
+    }
+    if "tenure_days" in eng.columns:
+        agg_dict["median_tenure_days"] = ("tenure_days", "median")
+    summary_rates = eng.groupby("cluster").agg(**agg_dict).reset_index()
     if persona_map is not None:
         summary_rates.insert(1, "persona_name", summary_rates["cluster"].map(persona_map))
 
     return ext_df, summary_rates
+
+
+def run_confounder_adjusted_validation(
+    df_clean: pd.DataFrame,
+    labels_clean: np.ndarray,
+    persona_map: dict[int, str],
+    reference_persona: str = "Dormant Dabbler",
+) -> tuple[pd.DataFrame, dict[str, float]]:
+    """
+    Multivariable Logistic Regression proving behavioral personas predict Super
+    subscription independently of account tenure, country, platform, and push opt-in.
+
+    Returns:
+        or_df: Adjusted Odds Ratios, 95% CIs, and Wald p-values per persona vs reference.
+        model_metrics: Baseline vs Full ROC-AUC, delta AUC, and Likelihood-Ratio p-value.
+    """
+    work = df_clean.copy()
+    work["cluster"] = np.asarray(labels_clean, dtype=int)
+    work["persona"] = work["cluster"].map(persona_map)
+    work["is_super"] = (work["subscription"] == "super").astype(int)
+    work["notif_yes"] = (work["notifications_enabled"] == "yes").astype(int)
+    signup_dt = pd.to_datetime(work["signup_date"], errors="coerce")
+    work["tenure_days"] = (signup_dt.max() - signup_dt).dt.days.astype(float)
+
+    if reference_persona not in set(work["persona"]):
+        reference_persona = sorted(work["persona"].unique())[0]
+
+    base_formula = "is_super ~ tenure_days + notif_yes + C(platform) + C(country)"
+    full_formula = (
+        f'is_super ~ C(persona, Treatment(reference="{reference_persona}")) '
+        "+ tenure_days + notif_yes + C(platform) + C(country)"
+    )
+    m_base = smf.logit(base_formula, data=work).fit(disp=False)
+    m_full = smf.logit(full_formula, data=work).fit(disp=False)
+
+    auc_base = float(roc_auc_score(work["is_super"], m_base.predict(work)))
+    auc_full = float(roc_auc_score(work["is_super"], m_full.predict(work)))
+    lr_stat = float(2.0 * (m_full.llf - m_base.llf))
+    lr_df = int(m_full.df_model - m_base.df_model)
+    lr_p = float(stats.chi2.sf(lr_stat, df=max(lr_df, 1)))
+
+    ci_df = m_full.conf_int()
+    or_rows: list[dict[str, Any]] = [
+        {
+            "persona_name": reference_persona,
+            "adjusted_or": 1.0,
+            "ci_low_95": 1.0,
+            "ci_high_95": 1.0,
+            "p_value": 1.0,
+            "is_reference": True,
+        }
+    ]
+    for param in m_full.params.index:
+        if param.startswith("C(persona"):
+            pname = param.split("[T.")[-1].rstrip("]")
+            or_rows.append(
+                {
+                    "persona_name": pname,
+                    "adjusted_or": round(float(np.exp(m_full.params[param])), 3),
+                    "ci_low_95": round(float(np.exp(ci_df.loc[param, 0])), 3),
+                    "ci_high_95": round(float(np.exp(ci_df.loc[param, 1])), 3),
+                    "p_value": float(m_full.pvalues[param]),
+                    "is_reference": False,
+                }
+            )
+
+    or_df = pd.DataFrame(or_rows).sort_values("adjusted_or", ascending=False).reset_index(drop=True)
+    metrics = {
+        "baseline_auc_demographics_tenure": round(auc_base, 4),
+        "full_auc_with_personas": round(auc_full, 4),
+        "delta_auc": round(auc_full - auc_base, 4),
+        "lr_chi2_stat": round(lr_stat, 2),
+        "lr_df": lr_df,
+        "lr_p_value": lr_p,
+        "pseudo_r2_mcfadden_base": round(float(m_base.prsquared), 4),
+        "pseudo_r2_mcfadden_full": round(float(m_full.prsquared), 4),
+    }
+    return or_df, metrics

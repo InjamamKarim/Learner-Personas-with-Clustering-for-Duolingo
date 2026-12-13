@@ -1,8 +1,9 @@
 external_variable,test,statistic,p_raw,effect_size_type,effect_size,p_fdr,reject_fdr_q10
-subscription,Chi-square (dof=4),627.016,2.2016765436105196e-134,Cramers_V,0.3261,3.8529339513184096e-134,True
-notifications_enabled,Chi-square (dof=4),814.587,5.31774112565054e-175,Cramers_V,0.3717,1.2408062626517927e-174,True
+subscription,Chi-square (dof=4),627.016,2.2016765436105196e-134,Cramers_V,0.3261,4.403353087221039e-134,True
+notifications_enabled,Chi-square (dof=4),814.587,5.31774112565054e-175,Cramers_V,0.3717,1.4180643001734773e-174,True
 is_dormant,Chi-square (dof=4),2690.791,0.0,Cramers_V,0.6756,0.0,True
 platform,Chi-square (dof=8),5.387,0.7155070333125295,Cramers_V,0.0214,0.7155070333125295,False
-country,Chi-square (dof=28),28.185,0.4546649077357303,Cramers_V,0.0346,0.603388739498242,False
+country,Chi-square (dof=28),28.185,0.4546649077357303,Cramers_V,0.0346,0.5910746835901145,False
 xp_earned_90d,Kruskal-Wallis H,3881.368,0.0,epsilon_sq,0.6582,0.0,True
-courses_active,Kruskal-Wallis H,3.248,0.5171903481413502,epsilon_sq,0.0,0.603388739498242,False
+courses_active,Kruskal-Wallis H,3.248,0.5171903481413502,epsilon_sq,0.0,0.5910746835901145,False
+tenure_days,Kruskal-Wallis H,3.389,0.49493206947473867,epsilon_sq,0.0,0.5910746835901145,False

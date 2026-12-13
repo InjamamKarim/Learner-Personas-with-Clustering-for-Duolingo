@@ -1,0 +1,4 @@
+tier,fidelity_acc_vs_kmeans,fidelity_macro_f1,fidelity_ari,infra_cost,serving_latency_1k_ms,soft_confidence,best_use_case
+Tier 0: Depth-5 SQL Rule Tree,0.893,0.8793,0.7768,$0 (warehouse SQL),< 1 ms (SQL scan),No,Day-1 ad-hoc SQL exploration & business explainability
+Tier 1: Compiled ANSI SQL K-Means (Recommended MVP),1.0,1.0,1.0,$0 dedicated ML infra (Snowflake/BigQuery dbt job),< 2 ms (vectorized warehouse SQL),Distance margin (d2 - d1)/d2 in SQL,Daily batch CRM/notification targeting at 100M+ MAU scale
+Tier 2: Python Microservice (Joblib + GMM Soft Proba),1.0,1.0,1.0,"Low (~77 KB RAM, CPU-only)",1.51 ms (Python),Yes (Exact GMM posterior + distance margin),Real-time in-app paywall & post-lesson personalization

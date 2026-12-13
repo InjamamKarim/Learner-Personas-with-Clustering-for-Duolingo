@@ -54,7 +54,9 @@ IMPUTE_BASE_COLS: list[str] = [
     "days_since_last_active",
 ]
 
-# Primary continuous behavioral clustering space (VIF < 10, no binary point-mass distortion)
+# Primary continuous behavioral clustering space (xp_earned_90d pruned for r>0.94 redundancy;
+# algebraic log-ratio coupling between lessons_completed_90d & lessons_per_active_day is verified
+# via VIF-pruned (<3.5) and PCA-6D orthogonalization sensitivity checks in src/clustering.py)
 CLUSTERING_FEATURES: list[str] = [
     "sessions_per_week",
     "avg_session_minutes",
@@ -187,6 +189,18 @@ def audit_physical_consistency(df: pd.DataFrame) -> tuple[pd.Series, pd.DataFram
             int((xp_per_lesson > 100).sum()),
         ),
     ]
+    if "signup_date" in df.columns:
+        signup_dt = pd.to_datetime(df["signup_date"], errors="coerce")
+        if signup_dt.notna().any():
+            tenure_days = (signup_dt.max() - signup_dt).dt.days
+            streak_gt_tenure = int((df["longest_streak_days"] > tenure_days).sum())
+            nuances.append(
+                (
+                    "streak_exceeds_tenure",
+                    "longest_streak_days > (max_signup_date - signup_date) (snapshot anchor / synthetic lag)",
+                    streak_gt_tenure,
+                )
+            )
     for name, cond, cnt in nuances:
         rows.append(
             {
@@ -490,3 +504,41 @@ def get_clean_subset(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series, pd.Data
     is_impossible, audit_table = audit_physical_consistency(df)
     df_clean = df.loc[~is_impossible].copy()
     return df_clean, is_impossible, audit_table
+
+
+def triage_extreme_accounts(df_raw: pd.DataFrame, is_impossible: pd.Series) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """
+    Separate isolated cluster = -1 accounts into two actionable operational tiers:
+      - Tier -1A (Suspected Automated XP Bot): >84 sessions/wk with micro-sessions (<3 min).
+      - Tier -1B (Telemetry / Power-User / Shared Anomaly): long idle-tab durations (>240m),
+        shared family/classroom accounts, or extreme volume with high paying Super share.
+
+    Prevents false-positive bans on high-LTV paying Super subscribers.
+    """
+    ext = df_raw.loc[is_impossible].copy()
+    ext["violated_constraints"] = get_violation_reasons(ext)
+    is_micro_bot = (ext["sessions_per_week"] > PHYSICAL_LIMITS["max_sessions_per_week"]) & (
+        ext["avg_session_minutes"].fillna(99.0) < 3.0
+    )
+    ext["triage_tier"] = np.where(
+        is_micro_bot,
+        "-1A: Suspected Automated XP Bot",
+        "-1B: Telemetry / Power-User / Shared Anomaly",
+    )
+    ext["recommended_routing"] = np.where(
+        is_micro_bot,
+        "Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests",
+        "Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban",
+    )
+
+    summary = (
+        ext.groupby(["triage_tier", "recommended_routing"], as_index=False)
+        .agg(
+            n=("learner_id", "count"),
+            super_pct=("subscription", lambda s: round(100.0 * (s == "super").mean(), 2)),
+            median_sessions_wk=("sessions_per_week", "median"),
+            median_session_min=("avg_session_minutes", "median"),
+            median_lessons_90d=("lessons_completed_90d", "median"),
+        )
+    )
+    return ext, summary

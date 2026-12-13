@@ -1,0 +1,7 @@
+{
+  "bench_n_rows": 5896,
+  "ms_per_1k_learners": 1.555,
+  "ms_per_100k_learners": 155.5,
+  "throughput_learners_per_sec": 642996.0,
+  "artifact_size_kb": 77.2
+}

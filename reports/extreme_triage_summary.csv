@@ -1,0 +1,3 @@
+triage_tier,recommended_routing,n,super_pct,median_sessions_wk,median_session_min,median_lessons_90d
+-1A: Suspected Automated XP Bot,"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests",31,9.68,155.6,1.5,5861.0
+-1B: Telemetry / Power-User / Shared Anomaly,Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban,73,27.4,14.9,61.0,516.0

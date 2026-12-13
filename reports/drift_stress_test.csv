@@ -1,0 +1,12 @@
+feature,psi,ks_stat,ks_p_value,status
+share_lessons_new_content,0.552,0.2873,1.3424915243674518e-107,ALERT: Retrain (>=0.25)
+days_since_last_active,0.5464,0.3362,6.200961147632792e-148,ALERT: Retrain (>=0.25)
+sessions_per_week,0.1749,0.1666,4.221174163886073e-36,WATCH: Monitor (0.10-0.25)
+avg_session_minutes,0.0142,0.0302,0.13614621267268157,HEALTHY (<0.10)
+active_day_rate,0.0093,0.0278,0.2041923446573,HEALTHY (<0.10)
+longest_streak_days,0.0062,0.0241,0.3596496721262961,HEALTHY (<0.10)
+lessons_per_active_day,0.0057,0.0136,0.9490157886472335,HEALTHY (<0.10)
+share_sessions_morning,0.0057,0.0153,0.882279858815308,HEALTHY (<0.10)
+lessons_completed_90d,0.0035,0.0187,0.6840777119735081,HEALTHY (<0.10)
+share_sessions_weekend,0.003,0.0166,0.8102167008385834,HEALTHY (<0.10)
+leaderboard_rate,0.0026,0.0136,0.9490157886472335,HEALTHY (<0.10)

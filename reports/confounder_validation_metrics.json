@@ -1,0 +1,10 @@
+{
+  "baseline_auc_demographics_tenure": 0.539,
+  "full_auc_with_personas": 0.7244,
+  "delta_auc": 0.1854,
+  "lr_chi2_stat": 580.69,
+  "lr_df": 4,
+  "lr_p_value": 2.3410347856568894e-124,
+  "pseudo_r2_mcfadden_base": 0.0039,
+  "pseudo_r2_mcfadden_full": 0.1102
+}

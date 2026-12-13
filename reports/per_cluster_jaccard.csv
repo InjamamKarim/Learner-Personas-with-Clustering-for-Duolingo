@@ -1,0 +1,6 @@
+cluster,persona_name,mean_jaccard,std_jaccard,ci_low_95,ci_high_95,min_jaccard,hennig_verdict
+0,Weekend Binger,0.9854,0.0062,0.9708,0.9965,0.9679,Highly stable (>0.85)
+1,Social Competitor,0.9854,0.0076,0.9664,0.9981,0.9616,Highly stable (>0.85)
+2,Dormant Dabbler,0.9947,0.0029,0.9896,0.999,0.9803,Highly stable (>0.85)
+3,Morning Streaker,0.9924,0.004,0.9824,0.999,0.9796,Highly stable (>0.85)
+4,Burst Crammer,0.9883,0.0061,0.9759,0.9982,0.9713,Highly stable (>0.85)

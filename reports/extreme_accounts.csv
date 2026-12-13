@@ -1,105 +1,105 @@
-learner_id,sessions_per_week,avg_session_minutes,lessons_completed_90d,xp_earned_90d,days_since_last_active,violated_constraints
-L100060,105.2,36.7,88,5015,2,extreme_sessions_per_week (>84); extreme_weekly_hours (>56h/wk)
-L100078,104.0,21.1,808,15081,0,extreme_sessions_per_week (>84)
-L100102,30.4,130.8,2541,41163,0,extreme_weekly_hours (>56h/wk)
-L100170,45.8,81.2,1105,21888,0,extreme_weekly_hours (>56h/wk)
-L100223,10.3,5.9,5270,73250,1,extreme_lessons_90d (>3600)
-L100228,90.2,3.8,320,8602,1,extreme_sessions_per_week (>84)
-L100336,7.3,17.4,3842,67945,0,extreme_lessons_90d (>3600)
-L100350,129.3,1.7,7237,108648,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L100358,2.6,270.7,257,5381,47,extreme_session_duration (>240m)
-L100441,68.3,59.9,1795,31777,0,extreme_weekly_hours (>56h/wk)
-L100538,17.9,190.9,280,6292,23,extreme_weekly_hours (>56h/wk)
-L100694,143.4,9.4,499,9790,3,extreme_sessions_per_week (>84)
-L100697,122.6,1.8,5861,99068,8,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L100753,1.8,390.4,467,8063,35,extreme_session_duration (>240m)
-L100789,0.7,345.9,34,2421,2,extreme_session_duration (>240m)
-L100805,133.2,1.5,5262,134824,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L100818,124.1,12.1,358,11106,0,extreme_sessions_per_week (>84)
-L100885,177.0,1.3,5729,100783,5,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L100910,4.7,312.0,329,5904,47,extreme_session_duration (>240m)
-L100912,157.3,1.5,4947,92837,1,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L100950,34.4,30.2,7727,109466,0,extreme_lessons_90d (>3600)
-L101116,168.0,1.5,4571,123906,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L101130,37.1,14.2,5127,66328,8,extreme_lessons_90d (>3600)
-L101143,10.1,29.0,3964,62333,1,extreme_lessons_90d (>3600)
-L101203,169.8,1.4,5217,113825,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L101253,85.3,12.4,1000,16307,0,extreme_sessions_per_week (>84)
-L101278,155.6,1.9,8924,142015,62,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L101396,5.7,384.6,284,3853,1,extreme_session_duration (>240m)
-L101460,62.1,25.8,4669,75828,3,extreme_lessons_90d (>3600)
-L101469,167.5,1.9,8883,114431,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L101522,5.0,314.3,220,5857,0,extreme_session_duration (>240m)
-L101543,150.2,66.8,225,3359,2,extreme_sessions_per_week (>84); extreme_weekly_hours (>56h/wk)
-L101556,14.9,23.7,3737,70725,0,extreme_lessons_90d (>3600)
-L101577,110.6,16.6,764,12405,0,extreme_sessions_per_week (>84)
-L101580,188.0,1.0,4434,95211,12,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L101811,139.3,1.1,5467,145261,2,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L101812,4.7,25.0,63,2420,535,extreme_dormancy (>365d)
-L101842,7.6,74.2,5103,69971,1,extreme_lessons_90d (>3600)
-L101888,60.3,61.5,658,10697,2,extreme_weekly_hours (>56h/wk)
-L101924,96.3,30.4,460,9852,4,extreme_sessions_per_week (>84)
-L101951,10.0,29.8,3777,55854,1,extreme_lessons_90d (>3600)
-L102075,34.7,97.4,3871,67276,1,extreme_weekly_hours (>56h/wk); extreme_lessons_90d (>3600)
-L102080,159.0,1.5,6139,103291,2,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L102173,1.2,250.3,96,1186,5,extreme_session_duration (>240m)
-L102348,66.1,58.5,267,7474,1,extreme_weekly_hours (>56h/wk)
-L102359,58.3,58.5,1491,27545,0,extreme_weekly_hours (>56h/wk)
-L102387,135.5,1.1,4147,121373,104,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L102409,5.7,247.1,108,2165,5,extreme_session_duration (>240m)
-L102434,141.9,1.5,5066,95878,8,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L102451,171.6,1.4,8035,117338,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L102647,15.5,503.1,156,3558,4,extreme_session_duration (>240m); extreme_weekly_hours (>56h/wk)
-L102652,120.9,1.3,6411,86643,2,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L102654,232.7,7.1,132,2167,1,extreme_sessions_per_week (>84)
-L102663,191.6,1.7,5187,109945,7,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L102796,1.2,305.7,215,3065,1,extreme_session_duration (>240m)
-L102809,22.5,5.3,5699,95951,0,extreme_lessons_90d (>3600)
-L102857,3.6,390.7,177,3807,5,extreme_session_duration (>240m)
-L102915,9.3,251.4,275,4298,7,extreme_session_duration (>240m)
-L103051,1.2,243.1,41,997,1,extreme_session_duration (>240m)
-L103063,7.9,254.0,184,3160,0,extreme_session_duration (>240m)
-L103134,103.4,32.1,262,6298,0,extreme_sessions_per_week (>84)
-L103159,124.0,1.6,8582,121775,6,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L103241,39.2,53.3,3698,58719,3,extreme_lessons_90d (>3600)
-L103462,87.7,56.4,1085,18606,0,extreme_sessions_per_week (>84); extreme_weekly_hours (>56h/wk)
-L103635,2.7,311.0,516,9268,92,extreme_session_duration (>240m)
-L103671,42.1,152.0,143,3089,3,extreme_weekly_hours (>56h/wk)
-L103699,134.1,1.1,4202,149559,7,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L103780,155.5,1.5,7662,142212,21,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L103938,190.3,1.9,8691,126765,29,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L103948,35.8,36.1,5635,79634,0,extreme_lessons_90d (>3600)
-L104041,19.3,26.3,5040,89318,4,extreme_lessons_90d (>3600)
-L104064,143.9,1.4,5212,131768,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L104154,2.0,285.5,33,565,0,extreme_session_duration (>240m)
-L104200,1.5,564.0,130,2083,13,extreme_session_duration (>240m)
-L104241,11.7,61.0,10151,146909,0,extreme_lessons_90d (>3600)
-L104301,5.9,19.2,3939,63311,2,extreme_lessons_90d (>3600)
-L104327,192.0,1.6,6073,96342,16,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L104329,18.4,133.6,3943,65548,0,extreme_lessons_90d (>3600)
-L104412,1.2,269.9,118,1953,11,extreme_session_duration (>240m)
-L104435,6.5,20.0,8679,150369,0,extreme_lessons_90d (>3600)
-L104517,191.3,1.3,6376,92523,3,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L104523,101.5,19.1,541,9852,5,extreme_sessions_per_week (>84)
-L104541,162.8,1.0,4606,117533,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L104627,122.7,1.3,4742,95053,16,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L104628,6.0,64.0,3746,66251,1,extreme_lessons_90d (>3600)
-L104661,18.1,238.1,291,4860,22,extreme_weekly_hours (>56h/wk)
-L104688,7.6,52.2,4347,58327,4,extreme_lessons_90d (>3600)
-L104778,111.0,23.9,1411,27463,2,extreme_sessions_per_week (>84)
-L104897,4.1,458.8,105,3874,0,extreme_session_duration (>240m)
-L104926,6.5,317.9,71,1197,3,extreme_session_duration (>240m)
-L104943,2.4,261.3,125,1526,3,extreme_session_duration (>240m)
-L105143,2.8,350.3,22,1494,12,extreme_session_duration (>240m)
-L105170,129.4,1.3,6103,102719,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L105221,103.2,41.6,211,6492,3,extreme_sessions_per_week (>84); extreme_weekly_hours (>56h/wk)
-L105280,132.8,1.1,7859,136400,4,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L105326,0.7,63.9,4623,58723,27,extreme_lessons_90d (>3600)
-L105376,168.0,1.7,6247,86258,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L105377,150.1,1.3,8296,137605,10,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
-L105555,136.6,50.8,1024,18320,5,extreme_sessions_per_week (>84); extreme_weekly_hours (>56h/wk)
-L105766,9.5,146.8,5155,79844,8,extreme_lessons_90d (>3600)
-L105813,136.0,31.6,1758,30363,7,extreme_sessions_per_week (>84); extreme_weekly_hours (>56h/wk)
-L105827,4.0,301.8,89,4429,0,extreme_session_duration (>240m)
-L105885,13.5,11.1,3613,64199,0,extreme_lessons_90d (>3600)
-L105917,170.3,1.9,4969,114877,7,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600)
+learner_id,triage_tier,subscription,sessions_per_week,avg_session_minutes,lessons_completed_90d,xp_earned_90d,days_since_last_active,violated_constraints,recommended_routing
+L100060,-1B: Telemetry / Power-User / Shared Anomaly,super,105.2,36.7,88,5015,2,extreme_sessions_per_week (>84); extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100078,-1B: Telemetry / Power-User / Shared Anomaly,free,104.0,21.1,808,15081,0,extreme_sessions_per_week (>84),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100102,-1B: Telemetry / Power-User / Shared Anomaly,free,30.4,130.8,2541,41163,0,extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100170,-1B: Telemetry / Power-User / Shared Anomaly,free,45.8,81.2,1105,21888,0,extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100223,-1B: Telemetry / Power-User / Shared Anomaly,super,10.3,5.9,5270,73250,1,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100228,-1B: Telemetry / Power-User / Shared Anomaly,free,90.2,3.8,320,8602,1,extreme_sessions_per_week (>84),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100336,-1B: Telemetry / Power-User / Shared Anomaly,super,7.3,17.4,3842,67945,0,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100350,-1A: Suspected Automated XP Bot,free,129.3,1.7,7237,108648,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L100358,-1B: Telemetry / Power-User / Shared Anomaly,free,2.6,270.7,257,5381,47,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100441,-1B: Telemetry / Power-User / Shared Anomaly,free,68.3,59.9,1795,31777,0,extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100538,-1B: Telemetry / Power-User / Shared Anomaly,free,17.9,190.9,280,6292,23,extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100694,-1B: Telemetry / Power-User / Shared Anomaly,free,143.4,9.4,499,9790,3,extreme_sessions_per_week (>84),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100697,-1A: Suspected Automated XP Bot,free,122.6,1.8,5861,99068,8,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L100753,-1B: Telemetry / Power-User / Shared Anomaly,free,1.8,390.4,467,8063,35,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100789,-1B: Telemetry / Power-User / Shared Anomaly,super,0.7,345.9,34,2421,2,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100805,-1A: Suspected Automated XP Bot,free,133.2,1.5,5262,134824,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L100818,-1B: Telemetry / Power-User / Shared Anomaly,free,124.1,12.1,358,11106,0,extreme_sessions_per_week (>84),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100885,-1A: Suspected Automated XP Bot,free,177.0,1.3,5729,100783,5,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L100910,-1B: Telemetry / Power-User / Shared Anomaly,free,4.7,312.0,329,5904,47,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L100912,-1A: Suspected Automated XP Bot,super,157.3,1.5,4947,92837,1,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L100950,-1B: Telemetry / Power-User / Shared Anomaly,super,34.4,30.2,7727,109466,0,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101116,-1A: Suspected Automated XP Bot,free,168.0,1.5,4571,123906,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L101130,-1B: Telemetry / Power-User / Shared Anomaly,super,37.1,14.2,5127,66328,8,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101143,-1B: Telemetry / Power-User / Shared Anomaly,free,10.1,29.0,3964,62333,1,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101203,-1A: Suspected Automated XP Bot,free,169.8,1.4,5217,113825,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L101253,-1B: Telemetry / Power-User / Shared Anomaly,free,85.3,12.4,1000,16307,0,extreme_sessions_per_week (>84),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101278,-1A: Suspected Automated XP Bot,free,155.6,1.9,8924,142015,62,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L101396,-1B: Telemetry / Power-User / Shared Anomaly,free,5.7,384.6,284,3853,1,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101460,-1B: Telemetry / Power-User / Shared Anomaly,super,62.1,25.8,4669,75828,3,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101469,-1A: Suspected Automated XP Bot,free,167.5,1.9,8883,114431,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L101522,-1B: Telemetry / Power-User / Shared Anomaly,free,5.0,314.3,220,5857,0,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101543,-1B: Telemetry / Power-User / Shared Anomaly,free,150.2,66.8,225,3359,2,extreme_sessions_per_week (>84); extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101556,-1B: Telemetry / Power-User / Shared Anomaly,free,14.9,23.7,3737,70725,0,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101577,-1B: Telemetry / Power-User / Shared Anomaly,free,110.6,16.6,764,12405,0,extreme_sessions_per_week (>84),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101580,-1A: Suspected Automated XP Bot,free,188.0,1.0,4434,95211,12,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L101811,-1A: Suspected Automated XP Bot,free,139.3,1.1,5467,145261,2,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L101812,-1B: Telemetry / Power-User / Shared Anomaly,free,4.7,25.0,63,2420,535,extreme_dormancy (>365d),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101842,-1B: Telemetry / Power-User / Shared Anomaly,free,7.6,74.2,5103,69971,1,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101888,-1B: Telemetry / Power-User / Shared Anomaly,super,60.3,61.5,658,10697,2,extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101924,-1B: Telemetry / Power-User / Shared Anomaly,super,96.3,30.4,460,9852,4,extreme_sessions_per_week (>84),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L101951,-1B: Telemetry / Power-User / Shared Anomaly,free,10.0,29.8,3777,55854,1,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L102075,-1B: Telemetry / Power-User / Shared Anomaly,super,34.7,97.4,3871,67276,1,extreme_weekly_hours (>56h/wk); extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L102080,-1A: Suspected Automated XP Bot,super,159.0,1.5,6139,103291,2,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L102173,-1B: Telemetry / Power-User / Shared Anomaly,super,1.2,250.3,96,1186,5,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L102348,-1B: Telemetry / Power-User / Shared Anomaly,free,66.1,58.5,267,7474,1,extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L102359,-1B: Telemetry / Power-User / Shared Anomaly,free,58.3,58.5,1491,27545,0,extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L102387,-1A: Suspected Automated XP Bot,free,135.5,1.1,4147,121373,104,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L102409,-1B: Telemetry / Power-User / Shared Anomaly,free,5.7,247.1,108,2165,5,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L102434,-1A: Suspected Automated XP Bot,free,141.9,1.5,5066,95878,8,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L102451,-1A: Suspected Automated XP Bot,free,171.6,1.4,8035,117338,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L102647,-1B: Telemetry / Power-User / Shared Anomaly,free,15.5,503.1,156,3558,4,extreme_session_duration (>240m); extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L102652,-1A: Suspected Automated XP Bot,free,120.9,1.3,6411,86643,2,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L102654,-1B: Telemetry / Power-User / Shared Anomaly,free,232.7,7.1,132,2167,1,extreme_sessions_per_week (>84),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L102663,-1A: Suspected Automated XP Bot,free,191.6,1.7,5187,109945,7,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L102796,-1B: Telemetry / Power-User / Shared Anomaly,free,1.2,305.7,215,3065,1,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L102809,-1B: Telemetry / Power-User / Shared Anomaly,free,22.5,5.3,5699,95951,0,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L102857,-1B: Telemetry / Power-User / Shared Anomaly,free,3.6,390.7,177,3807,5,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L102915,-1B: Telemetry / Power-User / Shared Anomaly,free,9.3,251.4,275,4298,7,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L103051,-1B: Telemetry / Power-User / Shared Anomaly,free,1.2,243.1,41,997,1,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L103063,-1B: Telemetry / Power-User / Shared Anomaly,free,7.9,254.0,184,3160,0,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L103134,-1B: Telemetry / Power-User / Shared Anomaly,free,103.4,32.1,262,6298,0,extreme_sessions_per_week (>84),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L103159,-1A: Suspected Automated XP Bot,free,124.0,1.6,8582,121775,6,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L103241,-1B: Telemetry / Power-User / Shared Anomaly,free,39.2,53.3,3698,58719,3,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L103462,-1B: Telemetry / Power-User / Shared Anomaly,super,87.7,56.4,1085,18606,0,extreme_sessions_per_week (>84); extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L103635,-1B: Telemetry / Power-User / Shared Anomaly,free,2.7,311.0,516,9268,92,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L103671,-1B: Telemetry / Power-User / Shared Anomaly,free,42.1,152.0,143,3089,3,extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L103699,-1A: Suspected Automated XP Bot,free,134.1,1.1,4202,149559,7,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L103780,-1A: Suspected Automated XP Bot,free,155.5,1.5,7662,142212,21,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L103938,-1A: Suspected Automated XP Bot,free,190.3,1.9,8691,126765,29,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L103948,-1B: Telemetry / Power-User / Shared Anomaly,super,35.8,36.1,5635,79634,0,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104041,-1B: Telemetry / Power-User / Shared Anomaly,super,19.3,26.3,5040,89318,4,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104064,-1A: Suspected Automated XP Bot,super,143.9,1.4,5212,131768,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L104154,-1B: Telemetry / Power-User / Shared Anomaly,free,2.0,285.5,33,565,0,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104200,-1B: Telemetry / Power-User / Shared Anomaly,free,1.5,564.0,130,2083,13,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104241,-1B: Telemetry / Power-User / Shared Anomaly,super,11.7,61.0,10151,146909,0,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104301,-1B: Telemetry / Power-User / Shared Anomaly,free,5.9,19.2,3939,63311,2,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104327,-1A: Suspected Automated XP Bot,free,192.0,1.6,6073,96342,16,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L104329,-1B: Telemetry / Power-User / Shared Anomaly,free,18.4,133.6,3943,65548,0,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104412,-1B: Telemetry / Power-User / Shared Anomaly,free,1.2,269.9,118,1953,11,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104435,-1B: Telemetry / Power-User / Shared Anomaly,super,6.5,20.0,8679,150369,0,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104517,-1A: Suspected Automated XP Bot,free,191.3,1.3,6376,92523,3,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L104523,-1B: Telemetry / Power-User / Shared Anomaly,free,101.5,19.1,541,9852,5,extreme_sessions_per_week (>84),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104541,-1A: Suspected Automated XP Bot,free,162.8,1.0,4606,117533,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L104627,-1A: Suspected Automated XP Bot,free,122.7,1.3,4742,95053,16,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L104628,-1B: Telemetry / Power-User / Shared Anomaly,super,6.0,64.0,3746,66251,1,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104661,-1B: Telemetry / Power-User / Shared Anomaly,free,18.1,238.1,291,4860,22,extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104688,-1B: Telemetry / Power-User / Shared Anomaly,super,7.6,52.2,4347,58327,4,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104778,-1B: Telemetry / Power-User / Shared Anomaly,super,111.0,23.9,1411,27463,2,extreme_sessions_per_week (>84),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104897,-1B: Telemetry / Power-User / Shared Anomaly,free,4.1,458.8,105,3874,0,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104926,-1B: Telemetry / Power-User / Shared Anomaly,free,6.5,317.9,71,1197,3,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L104943,-1B: Telemetry / Power-User / Shared Anomaly,free,2.4,261.3,125,1526,3,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L105143,-1B: Telemetry / Power-User / Shared Anomaly,free,2.8,350.3,22,1494,12,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L105170,-1A: Suspected Automated XP Bot,free,129.4,1.3,6103,102719,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L105221,-1B: Telemetry / Power-User / Shared Anomaly,free,103.2,41.6,211,6492,3,extreme_sessions_per_week (>84); extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L105280,-1A: Suspected Automated XP Bot,free,132.8,1.1,7859,136400,4,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L105326,-1B: Telemetry / Power-User / Shared Anomaly,free,0.7,63.9,4623,58723,27,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L105376,-1A: Suspected Automated XP Bot,free,168.0,1.7,6247,86258,0,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L105377,-1A: Suspected Automated XP Bot,free,150.1,1.3,8296,137605,10,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"
+L105555,-1B: Telemetry / Power-User / Shared Anomaly,free,136.6,50.8,1024,18320,5,extreme_sessions_per_week (>84); extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L105766,-1B: Telemetry / Power-User / Shared Anomaly,free,9.5,146.8,5155,79844,8,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L105813,-1B: Telemetry / Power-User / Shared Anomaly,free,136.0,31.6,1758,30363,7,extreme_sessions_per_week (>84); extreme_weekly_hours (>56h/wk),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L105827,-1B: Telemetry / Power-User / Shared Anomaly,free,4.0,301.8,89,4429,0,extreme_session_duration (>240m),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L105885,-1B: Telemetry / Power-User / Shared Anomaly,super,13.5,11.1,3613,64199,0,extreme_lessons_90d (>3600),Telemetry QA (cap idle-tab session timers) + protect VIP Super accounts from auto-ban
+L105917,-1A: Suspected Automated XP Bot,free,170.3,1.9,4969,114877,7,extreme_sessions_per_week (>84); extreme_lessons_90d (>3600),"Trust & Safety abuse review + suppress from leaderboards, CRM, and A/B tests"

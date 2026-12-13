@@ -1,0 +1,13 @@
+{
+  "addressable_mau": 1000000,
+  "super_annual_net_arpu_usd": 60.0,
+  "total_inc_arr_conservative_usd": 258946.0,
+  "total_inc_arr_base_usd": 524615.0,
+  "total_inc_arr_optimistic_usd": 927152.0,
+  "total_eng_cost_usd": 112000.0,
+  "total_eng_effort_weeks": 12.5,
+  "portfolio_base_roi_multiple": 3.7,
+  "wasted_weekday_guilt_pushes_per_yr": 30427408,
+  "push_unreachable_dormant_dabblers": 178589,
+  "epistemic_caveat": "All incremental ARR figures are pre-experiment hypothesis scenarios scaled to 1,000,000 MAU at $60 net Super ARPU; actual lift must be verified via the powered A/B Experimentation Charter."
+}
